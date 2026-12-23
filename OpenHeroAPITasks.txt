@@ -1,0 +1,24 @@
+﻿1. These are the tables we required in application. Use SQL lite. Create clean architecture and API end points for all these tables.
+2. All registered users will be saved in User Table. For login we have to use JWT authentication.
+3. The logged in user -> If Admin - Admin can create Shop Name/Business Name, Admin can add employees or users in Shop Users table.
+4. Then Stock table entries are only available for Admin
+5. Tx Table entries are available for both User and Admin. All these are shop specific.
+6. Return proper http status codes
+7. Use logging
+8. Use swagger for API documentation for developers
+
+
+
+User Table: {Id, Username (It is unique), Hash Password, Is Active, Created Date, Role (by default admin)}
+
+Shop Name Table: {Id, Shop name (It is unique), Username, Created Date, Is Active}
+
+Shop Users: {Id, Shop name, Employee name, Employee Role (by default User), Created Date, Is Active, Registered By}
+
+
+Categories Table: {Id, Category, Subcategory, Shop name, Is Active}
+
+
+Stock Table: {Id, Category, Subcategory, Date, Quantity, Cost Price, Brand, Username, Shop name}
+
+Tx Table: {Id, Category, Subcategory, Date, Quantity, Sold Price, Brand, Username, Shop name}
