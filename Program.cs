@@ -13,7 +13,7 @@ using OpenHeroAPI.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Register EF Core so AppDbContext can be injected into endpoint methods.
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 // PasswordHasher stores a secure hash instead of storing a plain-text password.
 builder.Services.AddScoped<IPasswordHasher<AppUser>, PasswordHasher<AppUser>>();
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -53,7 +53,7 @@ builder.Services.AddSwaggerGen(options =>
 // Build creates the executable WebApplication from the registered services.
 var app = builder.Build();
 
-// EnsureCreated creates the SQLite database and tables when they do not exist.
+// EnsureCreated creates the SQL Server database and tables when they do not exist.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
